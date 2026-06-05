@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: auto; } /* Lenis controls scroll */
+  body {
+    @apply bg-bg text-ink-secondary font-sans antialiased;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { @apply text-ink-primary; font-weight: 510; }
+  ::selection { background: var(--tw-accent, #6E56CF); color: #fff; }
+  /* Hide default cursor on devices with fine pointers */
+  @media (pointer: fine) { * { cursor: none; } }
+}
+
+@layer components {
+  .container-px { @apply mx-auto max-w-container px-6 md:px-8; }
+
+  /* Glass panel */
+  .glass {
+    background: rgba(15, 16, 17, 0.6);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid theme('colors.line.subtle');
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(120deg, #fff 30%, #b9aef5 60%, #6E56CF 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Pill button — primary */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-pill bg-accent px-5 py-2.5
+           text-sm font-medium text-white transition-all duration-150 ease-ui
+           hover:bg-accent-hover hover:shadow-[0_0_30px_-6px_rgba(110,86,207,0.6)];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-pill border border-line
+           px-5 py-2.5 text-sm font-medium text-ink-primary transition-all
+           duration-150 ease-ui hover:border-line-strong hover:bg-white/5;
+  }
+}
+
+/* Aurora glow background */
+.aurora::before {
+  content: ''; position: absolute; inset: -20%;
+  background:
+    radial-gradient(40% 50% at 20% 20%, rgba(110,86,207,0.25), transparent 60%),
+    radial-gradient(40% 50% at 80% 30%, rgba(64,120,255,0.18), transparent 60%);
+  filter: blur(40px); z-index: 0; pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
